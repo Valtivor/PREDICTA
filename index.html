@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREDICTA — Football Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-mark">P</div>
+            <div>
+                <h1>PREDICTA</h1>
+                <span>FOOTBALL INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            MODEL ONLINE
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="eyebrow">MATCH ANALYTICS</span>
+            <h2>Understand the<br>game before it begins.</h2>
+            <p>
+                Statistical analysis built from form,
+                scoring patterns, defensive records,
+                home advantage and team strength.
+            </p>
+        </div>
+
+        <!-- MATCH SELECTOR -->
+        <div class="match-selector">
+            <div class="selector-label">SELECT MATCH</div>
+
+            <!-- ANALYSIS COMPETITION -->
+            <div class="team-select">
+                <label for="analysisCompetition">COMPETITION</label>
+                <select id="analysisCompetition">
+                    <option value="">Loading competitions...</option>
+                </select>
+            </div>
+
+            <div class="teams">
+                <div class="team-select">
+                    <label for="homeTeam">HOME</label>
+                    <select id="homeTeam"></select>
+                </div>
+
+                <div class="versus">VS</div>
+
+                <div class="team-select">
+                    <label for="awayTeam">AWAY</label>
+                    <select id="awayTeam"></select>
+                </div>
+            </div>
+
+            <button
+                class="analyze-button"
+                id="analyzeButton"
+                type="button"
+            >
+                ANALYZE MATCH
+                <span>→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- COMPETITION CENTRE -->
+    <section class="competition-centre" id="competitionCentre">
+        <div class="section-heading">
+            <span>06</span>
+            COMPETITION INTELLIGENCE
+        </div>
+
+        <div class="competition-intro">
+            <span class="eyebrow">GLOBAL FOOTBALL DATA</span>
+            <h2>Competition Centre</h2>
+            <p>
+                Explore league standings, upcoming fixtures
+                and completed results across available competitions.
+            </p>
+        </div>
+
+        <!-- COMPETITION SELECTOR -->
+        <div class="competition-search">
+            <label for="competitionSearch">SELECT COMPETITION</label>
+            <input
+                type="search"
+                id="competitionSearch"
+                placeholder="Search competitions..."
+                autocomplete="off"
+            >
+
+            <select id="competitionSelect">
+                <option value="">Loading competitions...</option>
+            </select>
+        </div>
+
+        <!-- COMPETITION INFORMATION -->
+        <div class="competition-header" id="competitionHeader">
+            <img id="competitionEmblem" src="" alt="Competition emblem">
+
+            <div class="competition-header-info">
+                <span class="eyebrow" id="competitionCountry">COUNTRY</span>
+                <h2 id="competitionName">Select a competition</h2>
+                <p id="competitionSeason">
+                    Season information will appear here.
+                </p>
+            </div>
+        </div>
+
+        <!-- COMPETITION SUMMARY -->
+        <div class="competition-summary">
+            <div class="competition-stat">
+                <span>TYPE</span>
+                <strong id="competitionType">—</strong>
+            </div>
+
+            <div class="competition-stat">
+                <span>MATCHDAY</span>
+                <strong id="competitionMatchday">—</strong>
+            </div>
+
+            <div class="competition-stat">
+                <span>SEASON START</span>
+                <strong id="competitionStart">—</strong>
+            </div>
+
+            <div class="competition-stat">
+                <span>SEASON END</span>
+                <strong id="competitionEnd">—</strong>
+            </div>
+        </div>
+
+        <!-- COMPETITION TABS -->
+        <div class="competition-tabs">
+            <button
+                class="competition-tab active"
+                data-competition-tab="standings"
+                type="button"
+            >
+                STANDINGS
+            </button>
+
+            <button
+                class="competition-tab"
+                data-competition-tab="fixtures"
+                type="button"
+            >
+                FIXTURES
+            </button>
+
+            <button
+                class="competition-tab"
+                data-competition-tab="results"
+                type="button"
+            >
+                RESULTS
+            </button>
+        </div>
+
+        <!-- STANDINGS -->
+        <div class="competition-panel" id="standingsPanel">
+            <div class="competition-panel-heading">
+                <h3>League Table</h3>
+                <span id="standingsSeasonLabel">CURRENT SEASON</span>
+            </div>
+
+            <div class="competition-table-wrapper">
+                <table class="competition-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>CLUB</th>
+                            <th>MP</th>
+                            <th>W</th>
+                            <th>D</th>
+                            <th>L</th>
+                            <th>GD</th>
+                            <th>PTS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="standingsTableBody">
+                        <tr>
+                            <td colspan="8">
+                                Select a competition to load standings.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FIXTURES -->
+        <div class="competition-panel hidden" id="fixturesPanel">
+            <div class="competition-panel-heading">
+                <h3>Upcoming Fixtures</h3>
+                <span id="fixturesCount">0 matches</span>
+            </div>
+
+            <div id="fixturesList" class="competition-matches">
+                Select a competition to load fixtures.
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="competition-panel hidden" id="resultsPanel">
+            <div class="competition-panel-heading">
+                <h3>Recent Results</h3>
+                <span id="resultsCount">0 matches</span>
+            </div>
+
+            <div id="competitionResultsList" class="competition-matches">
+                Select a competition to load results.
+            </div>
+        </div>
+
+        <!-- STATUS -->
+        <div
+            id="competitionStatus"
+            class="competition-status"
+            aria-live="polite"
+        ></div>
+    </section>
+
+    <!-- CLUB INTELLIGENCE -->
+    <section class="club-directory">
+        <div class="section-heading">
+            <span>07</span>
+            EXPLORE CLUBS
+        </div>
+
+        <div class="club-directory-intro">
+            <h2>Club Intelligence</h2>
+            <p>
+                Search for a football club to explore
+                its identity, statistics, squad and matches.
+            </p>
+        </div>
+
+        <div class="club-directory-search">
+            <input
+                type="search"
+                id="clubSearch"
+                placeholder="Search clubs by name..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="clubDirectoryResults" class="club-directory-results">
+            <p class="club-empty">Loading available clubs...</p>
+        </div>
+
+        <!-- SELECTED CLUB PROFILE -->
+        <section id="clubProfile" class="club-profile hidden">
+            <div class="club-profile-header">
+                <img id="profileCrest" src="" alt="Club crest">
+
+                <div>
+                    <span class="eyebrow">CLUB PROFILE</span>
+                    <h2 id="profileName">Club Name</h2>
+                    <p id="profileCountry">Country</p>
+                </div>
+            </div>
+
+            <div class="club-profile-details">
+                <div class="club-detail">
+                    <span>STADIUM</span>
+                    <strong id="profileStadium">Unavailable</strong>
+                </div>
+
+                <div class="club-detail">
+                    <span>FOUNDED</span>
+                    <strong id="profileFounded">Unavailable</strong>
+                </div>
+
+                <div class="club-detail">
+                    <span>COLOURS</span>
+                    <strong id="profileColours">Unavailable</strong>
+                </div>
+
+                <div class="club-detail">
+                    <span>WEBSITE</span>
+                    <strong id="profileWebsite">Unavailable</strong>
+                </div>
+            </div>
+
+            <div class="club-profile-section">
+                <div class="section-heading">CLUB SQUAD</div>
+                <div id="profileSquad" class="profile-squad">
+                    Loading squad...
+                </div>
+            </div>
+
+            <div class="club-profile-section">
+                <div class="section-heading">RECENT MATCHES</div>
+                <div id="profileRecentMatches" class="profile-matches">
+                    Loading recent matches...
+                </div>
+            </div>
+
+            <div class="club-profile-section">
+                <div class="section-heading">UPCOMING MATCHES</div>
+                <div id="profileUpcomingMatches" class="profile-matches">
+                    Loading upcoming matches...
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- MATCH ANALYSIS RESULTS -->
+    <main id="results" class="results hidden">
+        <section class="match-heading">
+            <div>
+                <span class="eyebrow">ANALYSIS RESULT</span>
+                <h2 id="matchTitle">Arsenal vs Chelsea</h2>
+            </div>
+
+            <div class="analysis-time">ANALYZED JUST NOW</div>
+        </section>
+
+        <!-- PROBABILITY -->
+        <section class="probability-section">
+            <div class="section-heading">
+                <span>01</span>
+                RESULT PROBABILITY
+            </div>
+
+            <div class="probability-grid">
+                <div class="probability-card">
+                    <div class="probability-top">
+                        <span id="homeName">Arsenal</span>
+                        <strong id="homeProbability">0%</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="homeBar" class="progress-fill"></div>
+                    </div>
+                    <small>HOME WIN</small>
+                </div>
+
+                <div class="probability-card">
+                    <div class="probability-top">
+                        <span>DRAW</span>
+                        <strong id="drawProbability">0%</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="drawBar" class="progress-fill"></div>
+                    </div>
+                    <small>DRAW</small>
+                </div>
+
+                <div class="probability-card">
+                    <div class="probability-top">
+                        <span id="awayName">Chelsea</span>
+                        <strong id="awayProbability">0%</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="awayBar" class="progress-fill"></div>
+                    </div>
+                    <small>AWAY WIN</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTED STATS -->
+        <section class="stats-section">
+            <div class="section-heading">
+                <span>02</span>
+                PROJECTED MATCH DATA
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <span>EXPECTED GOALS</span>
+                    <strong id="expectedGoals">0.0 — 0.0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>HOME FORM</span>
+                    <strong id="homeForm">—</strong>
+                </div>
+
+                <div class="stat">
+                    <span>AWAY FORM</span>
+                    <strong id="awayForm">—</strong>
+                </div>
+
+                <div class="stat">
+                    <span>MODEL CONFIDENCE</span>
+                    <strong id="confidence">0%</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECENT FORM -->
+        <section class="form-section">
+            <div class="section-heading">
+                <span>03</span>
+                RECENT FORM
+            </div>
+
+            <div class="form-grid">
+                <div class="form-team">
+                    <div class="form-header">
+                        <strong id="formHomeName">Arsenal</strong>
+                        <span>LAST 5</span>
+                    </div>
+                    <div id="homeFormBoxes" class="form-boxes"></div>
+                </div>
+
+                <div class="form-team">
+                    <div class="form-header">
+                        <strong id="formAwayName">Chelsea</strong>
+                        <span>LAST 5</span>
+                    </div>
+                    <div id="awayFormBoxes" class="form-boxes"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY FACTORS -->
+        <section class="factors-section">
+            <div class="section-heading">
+                <span>04</span>
+                KEY FACTORS
+            </div>
+            <div id="factors" class="factors"></div>
+        </section>
+
+        <!-- MODEL REPORT -->
+        <section class="report-section">
+            <div class="section-heading">
+                <span>05</span>
+                MODEL REPORT
+            </div>
+
+            <div class="report">
+                <div class="report-mark">P</div>
+                <p id="reportText">
+                    Analyze a match to generate the statistical report.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>PREDICTA</span>
+        <span>STATISTICAL FOOTBALL ANALYTICS</span>
+        <span>v1.0</span>
+    </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
